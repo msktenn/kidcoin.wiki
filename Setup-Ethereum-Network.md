@@ -22,6 +22,7 @@ az login
 az group create --name blockchain --location eastus
 
 #save output
+'''json
     {
       "id": "/subscriptions/a19f1335-8f39-4ee7-9d88-e431f3f95584/resourceGroups/blockchain",
       "location": "eastus",
@@ -32,6 +33,7 @@ az group create --name blockchain --location eastus
       },
       "tags": null
     }
+'''
 
 #create a vm
 az vm create --resource-group blockchain --name ethnode1 --image UbuntuLTS --size Standard_A0 --generate-ssh-keys
