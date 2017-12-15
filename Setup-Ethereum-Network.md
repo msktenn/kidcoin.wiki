@@ -1,4 +1,4 @@
-#brew install azure client
+#brew # install azure client
 brew install azure-cli
 
 #login to azure
