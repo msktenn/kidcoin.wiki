@@ -1,16 +1,16 @@
-## brew install azure client
+#### brew install azure client
 ```sh
 brew install azure-cli
 ```
-## login to azure
+#### login to azure
 ```sh
 az login
 ```
-## create a group in azure
+#### create a group in azure
 ```sh
 az group create --name blockchain --location eastus
 ```
-#save output
+#### save output
 ```json
 {
   "id": "/subscriptions/a19f1335-8f39-4ee7-9d88-e431f3f95584/resourceGroups/blockchain",
@@ -24,11 +24,11 @@ az group create --name blockchain --location eastus
 }
 ```
 
-## create a vm
+#### create a vm
 ```sh
 az vm create --resource-group blockchain --name ethnode1 --image UbuntuLTS --size Standard_A0 --generate-ssh-keys
 ```
-## save output
+#### save output
 ```json
 {
   "fqdns": "",
@@ -42,14 +42,14 @@ az vm create --resource-group blockchain --name ethnode1 --image UbuntuLTS --siz
   "zones": ""
 }
 ```
-# move over .profiles
-# TODO: Fix this section
+#### move over .profiles
+**TODO: Fix this section**
 
-# ssh to Machine
+#### ssh to Machine
 ```sh
 ssh 52.224.181.80
 ```
-# setup ethereum
+#### setup ethereum
 ```sh
 sudo apt-get install software-properties-common
 sudo add-apt-repository -y ppa:ethereum/ethereum
@@ -57,13 +57,13 @@ sudo apt-get update
 sudo apt-get install geth
 ```
 
-#setup your network
+#### setup your network
 ```sh
 mkdir childblock
 vi genesis.json
 ```
 
-##create file with following data
+#### create file with following data
 ```json
 {
   "coinbase"   : "0x0000000000000000000000000000000000000001",
@@ -84,18 +84,18 @@ vi genesis.json
 }
 ```
 
-## make dir inside childblock
+#### make dir inside childblock
 ```sh
 mkdir chaindata
 geth --datadir=./chaindata
 ```
-#deallocate
+#### deallocate
 ```sh
 az vm deallocate --resource-group blockchain --name ethnode1
 ```
-#reallocate
+#### reallocate
 ```sh
-az vm list-ip-addresses --resource-group myResourceGroupVM --name myVM --output table
-az vm start --resource-group myResourceGroupVM --name myVM
+az vm start --resource-group blockchain --name ethnode1
+az vm list-ip-addresses --resource-group blockchain --name ethnode1 --output table
 ssh 255.255.255.255
 ```
