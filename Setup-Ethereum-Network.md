@@ -10,7 +10,10 @@ ff
 
 ***
 
-
+```javascript
+var s = "JavaScript syntax highlighting";
+alert(s);
+```
 
 #brew install azure client
 brew install azure-cli
